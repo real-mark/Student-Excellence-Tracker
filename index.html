@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roadmap to Excellence · A-Level Mathematics</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html.dark{color-scheme:dark}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:#f6f7fb;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html.dark body{background:#0b0f1a}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:#10b981}
+button{touch-action:manipulation}@media(pointer:coarse){input[type=checkbox]{width:1.5rem;height:1.5rem}main button,main summary{min-height:2.5rem}}
+</style></head>
+<body class="text-slate-800 dark:text-slate-100 min-h-screen">
+<header class="sticky z-20 backdrop-blur bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800" style="top:env(safe-area-inset-top,0px)">
+ <div class="max-w-5xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
+  <div class="font-bold tracking-tight text-lg">📐 Roadmap to Excellence <span class="text-xs font-normal text-slate-500 hidden sm:inline">· Uganda A-Level Principal Mathematics</span></div>
+  <nav id="nav" class="hidden sm:flex gap-1 text-sm ml-auto"></nav>
+  <select id="prof" class="ml-auto sm:ml-0 max-w-[11rem] px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"></select>
+ </div>
+</header>
+<main id="app" class="max-w-5xl mx-auto px-4 py-6 pb-28 sm:pb-8"></main>
+<nav id="bnav" class="sm:hidden fixed bottom-0 inset-x-0 z-20 grid grid-cols-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800" style="padding-bottom:env(safe-area-inset-bottom,0px)"></nav>
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-24 sm:bottom-6 bg-slate-900 text-white text-sm px-4 py-2 rounded-full shadow-lg hidden z-30"></div>
+<script>
+// ---------- Curriculum (NCDC Principal Mathematics Syllabus 2025: id|title|term|periods|strand|subtopics) ----------
+const TERMS=['','S5 · Term 1','S5 · Term 2','S5 · Term 3','S6 · Term 1','S6 · Term 2','S6 · Term 3'];
+const TOP=`1|Numerical Concepts|1|10|P|Indices;Logarithms;Surds
+2|Equations & Inequalities|1|26|P|Linear & simultaneous equations;Quadratic equations;Quadratic inequalities;Polynomials
+3|Coordinate Geometry 1|1|12|P|Straight lines
+4|Partial Fractions|1|8|P|Linear factor;Quadratic factor;Repeated factor;Improper fractions
+5|Trigonometry|1|25|P|Trigonometrical ratios;Clockwise & anticlockwise angles;Graphs of sin, cos, tan;Compound angle formulae & identities;Solution of triangles
+6|Descriptive Statistics|1|15|S|Measures of dispersion;Measures of relative position
+7|Scatter Diagrams & Correlation|2|8|S|Scatter diagrams;Correlation
+8|Dynamics 1|2|20|M|Resultant & components of forces;Friction;Connected particles
+9|Probability Theory|2|16|S|Probability theorems;Real-life applications
+10|Differentiation 1|2|20|P|Gradient of a curve;Gradient functions;Composite functions;Implicit functions;Products & quotients;Applications (turning points, rates, motion)
+11|Integration 1|2|22|P|Indefinite integral;Definite integral;Applications (areas, volumes of revolution);Mean value of a function
+12|Permutations & Combinations|2|10|S|Permutations & combinations
+13|Series|3|20|P|Arithmetic progression;Geometric progression;Proof by induction;Binomial expansion
+14|Random Variables|3|30|S|Discrete random variables;Continuous random variables
+15|Probability Distributions|3|30|S|Binomial;Uniform (rectangular);Normal;Normal approximation to binomial (n>20)
+16|Error Analysis|3|16|S|Errors;Propagation of errors (interval arithmetic);Errors in functions
+17|Vectors|4|22|P|Vectors in 3D;Lines in 2D & 3D;Planes
+18|Differentiation 2|4|40|P|Trigonometric functions;Exponential, log & inverse trig;Maclaurin's theorem;Further curve sketching
+19|Integration 2|4|34|P|Change of variables;Exponential & log functions;Trigonometric functions (powers, factor formulae, t-substitution);Partial fractions;Integration by parts
+20|Dynamics 2|5|28|M|Resultant velocity;Relative motion;Projectiles
+21|Trapezium Rule|5|6|P|Estimating an integral;Percentage error
+22|Sampling Distribution|5|12|S|Distribution of the sample mean;Point estimation;Interval estimation
+23|Iterative Methods|5|22|P|Interpolation & extrapolation;Location of roots;Newton–Raphson method;Further linear interpolation
+24|Coordinate Geometry 2|5|28|P|Locus;The circle;Parabola;Ellipse
+25|Complex Numbers|6|28|P|Imaginary numbers;Algebra of complex numbers;Argand diagram & polar form;Locus;De Moivre's theorem
+26|Differential Equations|6|26|P|Forming differential equations;Solving first-order equations;Applications
+27|Flow Charts|6|16|P|Algorithms & flow charts;Performing dry runs`.split('\n').map(l=>{const a=l.split('|');return{id:'t'+a[0],no:a[0],n:a[1],term:+a[2],p:+a[3],s:a[4],subs:a[5].split(';')}});
+const PH=[{n:'Foundations',d:'First principles',c:'sky'},{n:'Practice',d:'Simple questions',c:'amber'},{n:'Mastery',d:'Hard questions',c:'emerald'}];
+const SN={P:'Pure',M:'Mechanics',S:'Statistics',C:'Custom'};
+
+// ---------- State (localStorage) + file store (IndexedDB) ----------
+const today=()=>new Date().toISOString().slice(0,10);
+// Each student = one profile with its own progress (s). The curriculum and shared library are common to all.
+const blank=()=>({d:{},res:[],hid:[],custom:[],goal:'',log:{}});
+let G={profiles:[],cur:'',theme:''},S;
+try{const o=JSON.parse(localStorage.getItem('rte')||'{}');if(o.profiles)G=o;else if(o.d){G.profiles=[{id:'p1',name:'Student 1',s:Object.assign(blank(),o)}];G.theme=o.theme||''}}catch(e){}
+if(!G.profiles.length)G.profiles=[{id:'p1',name:'Student 1',s:blank()}];
+const pick=id=>{const p=G.profiles.find(x=>x.id===id)||G.profiles[0];G.cur=p.id;S=p.s};pick(G.cur);
+const save=()=>{try{localStorage.setItem('rte',JSON.stringify(G))}catch(e){}};
+const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('rte',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+const fx=async(m,k,v)=>{const d=await idb();return new Promise((r,j)=>{const t=d.transaction('f',m==='get'?'readonly':'readwrite'),o=t.objectStore('f'),q=m==='get'?o.get(k):m==='put'?o.put(v,k):o.delete(k);t.oncomplete=()=>r(q.result);t.onerror=()=>j(t.error)})};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),2800)};
+
+// ---------- Derived data ----------
+const all=()=>[...TOP,...S.custom.map(c=>({id:c.id,no:'★',n:c.n,term:0,p:0,s:'C',subs:c.subs}))];
+const vis=()=>all().filter(t=>!S.hid.includes(t.id));
+const cnt=t=>{const c=[0,0,0];t.subs.forEach((_,i)=>[0,1,2].forEach(p=>{if(S.d[`${t.id}.${i}.${p}`])c[p]++}));return c};
+const pct=t=>Math.round(cnt(t).reduce((a,b)=>a+b,0)/(t.subs.length*3)*100);
+function totals(){const T=vis(),ph=[0,0,0];let n=0;T.forEach(t=>{n+=t.subs.length;cnt(t).forEach((c,i)=>ph[i]+=c)});return{n,ph,done:ph.reduce((a,b)=>a+b,0),max:n*3}}
+function streak(){let s=0,d=new Date();if(!S.log[today()])d.setDate(d.getDate()-1);while((S.log[d.toISOString().slice(0,10)]||0)>0){s++;d.setDate(d.getDate()-1)}return s}
+function next(){for(const t of vis())for(let i=0;i<t.subs.length;i++)for(let p=0;p<3;p++)if(!S.d[`${t.id}.${i}.${p}`])return{t,i,p}}
+
+// ---------- Shared library: loaded from library.json (same folder on GitHub Pages); built-in seed is the fallback ----------
+let LIB=TOP.flatMap(t=>t.s==='P'?[{t:t.id,ph:0,title:'Pure Mathematics 1 & 2',src:'Neill & Quadling (Cambridge)',pages:''},{t:t.id,ph:1,title:'Simplified A-Level Mathematics, Paper 1 (Pure)',src:'Mungawu Peter, 2026 ed.',pages:''}]:[{t:t.id,ph:1,title:'Simplified A-Level Mathematics, Paper II (Applied)',src:'Mungawu Peter',pages:''}]);
+const bookLine=l=>`<div class="text-sm">📖 <b>${esc(l.title)}</b> <span class="text-slate-500">· ${esc(l.src||'')} · ${l.pages?'pp. '+esc(l.pages):'pages to be added'}</span>${/^https?:/.test(l.url||'')?` <a class="underline text-emerald-600" target="_blank" rel="noopener" href="${esc(l.url)}">open</a>`:''}</div>`;
+const shared=()=>`<div class="${card}"><div class="font-semibold">Shared library</div><p class="text-sm text-slate-500 mb-3">The same for every student. Foundations lists the book and pages to learn each idea from first principles.</p>`+(all().filter(t=>LIB.some(l=>l.t===t.id)).map(t=>`<div class="mb-3"><div class="text-sm font-medium">${t.no}. ${esc(t.n)}</div>${PH.map((p,i)=>LIB.filter(l=>l.t===t.id&&l.ph===i).map(l=>`<div class="ml-3"><span class="text-xs text-${p.c}-600">${p.n}</span> ${bookLine(l)}</div>`).join('')).join('')}</div>`).join('')||'<div class="text-sm text-slate-500">Empty.</div>')+'</div>';
+// ---------- UI ----------
+let view=(location.hash||'#dash').slice(1),q='',strand='all';const OPEN=new Set();
+const views=[['dash','Dashboard','📊'],['road','Roadmap','🗺️'],['lib','Library','📚'],['set','Customize','⚙️']];
+const bar=(v,c)=>`<div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-${c}-500 transition-all" style="width:${v}%"></div></div>`;
+const card='rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm';
+const btn='px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
+
+function dash(){
+ const T=totals(),P=T.max?Math.round(T.done/T.max*100):0,nx=next(),sk=streak();
+ const R=52,C=2*Math.PI*R;
+ let h=`<div class="mb-3 text-lg font-semibold">Hi, ${esc(G.profiles.find(p=>p.id===G.cur).name)} 👋 <span class="text-sm font-normal text-slate-500">your personal progress</span></div><div class="grid md:grid-cols-3 gap-4">
+ <div class="${card} flex items-center gap-5"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="${R}" fill="none" stroke-width="12" class="stroke-slate-200 dark:stroke-slate-800"/><circle cx="65" cy="65" r="${R}" fill="none" stroke-width="12" stroke-linecap="round" stroke="#10b981" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-P/100)}" transform="rotate(-90 65 65)"/><text x="65" y="72" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">${P}%</text></svg>
+ <div><div class="text-sm text-slate-500">Journey complete</div><div class="font-semibold">${T.done} of ${T.max} checkpoints</div><div class="mt-2 text-sm">🔥 ${sk}-day streak</div></div></div>
+ <div class="${card} md:col-span-2 space-y-3"><div class="font-semibold">By phase</div>${PH.map((p,i)=>{const v=T.n?Math.round(T.ph[i]/T.n*100):0;return`<div><div class="flex justify-between text-sm mb-1"><span><b>${p.n}</b> <span class="text-slate-500">· ${p.d}</span></span><span>${T.ph[i]}/${T.n} · ${v}%</span></div>${bar(v,p.c)}</div>`}).join('')}</div></div>`;
+ h+=`<div class="${card} mt-4 flex flex-wrap items-center gap-4"><div class="flex-1 min-w-[16rem]"><div class="text-xs uppercase tracking-wide text-slate-500">Up next</div>${nx?`<div class="font-semibold text-lg">Topic ${nx.t.no}: ${esc(nx.t.n)}</div><div class="text-sm text-slate-600 dark:text-slate-300">${esc(nx.t.subs[nx.i])} → <b class="text-${PH[nx.p].c}-600">${PH[nx.p].n}</b> (${PH[nx.p].d.toLowerCase()})</div>`:'<div class="font-semibold text-lg">🎉 Everything is checked off!</div>'}</div>
+ ${nx?`<button data-go="road" data-open="${nx.t.id}" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-500">Continue →</button>`:''}`;
+ if(S.goal){const dl=Math.ceil((new Date(S.goal)-new Date(today()))/864e5),rem=T.max-T.done;h+=`<div class="text-sm text-slate-600 dark:text-slate-300">${dl>0?`<b>${dl}</b> days to your goal date · aim for about <b>${Math.max(1,Math.ceil(rem/Math.max(1,dl/7)))}</b> checkpoints a week`:'Goal date reached'}</div>`}
+ h+=`</div><div class="${card} mt-4"><div class="font-semibold mb-3">Topic map <span class="text-xs font-normal text-slate-500">— tap a tile to open it</span></div>`;
+ for(let k=0;k<=6;k++){const g=vis().filter(t=>t.term===k);if(!g.length)continue;h+=`<div class="text-xs text-slate-500 mt-3 mb-1">${k?TERMS[k]:'Your custom topics'}</div><div class="grid grid-cols-3 sm:grid-cols-6 gap-2">${g.map(t=>{const v=pct(t);return`<button data-go="road" data-open="${t.id}" title="${esc(t.n)}" class="text-left rounded-xl p-2 border border-slate-200 dark:border-slate-800 hover:ring-2 ring-emerald-400" style="background:linear-gradient(to top,rgba(16,185,129,${.12+v/140}) ${v}%,transparent ${v}%)"><div class="text-[10px] text-slate-500">${t.no}</div><div class="text-xs font-medium leading-tight line-clamp-2">${esc(t.n)}</div><div class="text-[10px] mt-1">${v}%</div></button>`}).join('')}</div>`}
+ h+=`</div><div class="${card} mt-4"><div class="font-semibold mb-3">Activity <span class="text-xs font-normal text-slate-500">— last 12 weeks</span></div><div class="grid grid-flow-col grid-rows-7 gap-1 w-max">`;
+ const d0=new Date();d0.setDate(d0.getDate()-83);for(let i=0;i<84;i++){const k=d0.toISOString().slice(0,10),n=S.log[k]||0;h+=`<div title="${k}: ${n}" class="w-3.5 h-3.5 rounded-sm ${n?'':'bg-slate-200 dark:bg-slate-800'}" ${n?`style="background:rgba(16,185,129,${Math.min(1,.3+n/8)})"`:''}></div>`;d0.setDate(d0.getDate()+1)}
+ return h+'</div></div>';
+}
+
+function resList(t,p){const L=S.res.filter(r=>r.t===t.id&&r.ph===p);
+ return`<div class="mt-2 space-y-1">${LIB.filter(l=>l.t===t.id&&l.ph===p).map(bookLine).join('')}${L.map(r=>`<div class="flex items-center gap-2 text-sm"><span>${r.k==='u'?'🔗':r.k==='h'?'📎':'💾'}</span><button data-open-res="${r.id}" class="truncate text-left hover:underline text-${PH[p].c}-700 dark:text-${PH[p].c}-400">${esc(r.n)}</button><button data-del-res="${r.id}" class="ml-auto text-slate-400 hover:text-red-500" title="Remove">✕</button></div>`).join('')||'<div class="text-xs text-slate-400">No material yet</div>'}</div>
+ <div class="mt-2 flex gap-1"><button data-add-file="${t.id}|${p}" class="${btn}">＋ File</button><button data-add-url="${t.id}|${p}" class="${btn}">＋ Link</button></div>`}
+
+function road(){
+ const L=vis().filter(t=>(strand==='all'||t.s===strand)&&(!q||(t.n+t.subs.join(' ')).toLowerCase().includes(q)));
+ let h=`<div class="flex flex-wrap gap-2 items-center mb-4"><input id="q" value="${esc(q)}" placeholder="Search topics… (press /)" class="flex-1 min-w-[12rem] px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">${['all','P','M','S','C'].map(s=>`<button data-strand="${s}" class="${btn} ${strand===s?'!bg-emerald-600 !text-white !border-emerald-600':''}">${s==='all'?'All':SN[s]}</button>`).join('')}</div>`;
+ let last=-1;
+ L.forEach(t=>{if(t.term!==last){last=t.term;h+=`<h2 class="mt-6 mb-2 text-sm font-semibold text-slate-500">${t.term?TERMS[t.term]:'Custom topics'}</h2>`}
+  const c=cnt(t),v=pct(t),lvl=v===100?'Mastered':c[1]===t.subs.length?'Practised':c[0]===t.subs.length?'Understood':v?'In progress':'Not started';
+  h+=`<details data-id="${t.id}" class="${card} !p-0 mb-2" ${OPEN.has(t.id)?'open':''}><summary class="cursor-pointer p-4 flex items-center gap-3"><div class="text-xs w-6 text-slate-500">${t.no}</div><div class="flex-1 min-w-0"><div class="font-medium truncate">${esc(t.n)}</div><div class="text-xs text-slate-500">${SN[t.s]}${t.p?` · ${t.p} periods`:''} · ${lvl}</div></div><div class="w-28 hidden sm:block">${bar(v,'emerald')}</div><div class="text-sm w-10 text-right">${v}%</div></summary>
+  <div class="px-4 pb-4"><div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-xs text-slate-500"><th class="text-left font-medium py-1">Sub-topic</th>${PH.map(p=>`<th class="font-medium px-2">${p.n}</th>`).join('')}</tr></thead><tbody>${t.subs.map((s,i)=>`<tr class="border-t border-slate-100 dark:border-slate-800"><td class="py-2 pr-2">${t.no}.${i+1} ${esc(s)}</td>${[0,1,2].map(p=>`<td class="text-center"><input type="checkbox" data-chk="${t.id}.${i}.${p}" ${S.d[`${t.id}.${i}.${p}`]?'checked':''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="grid sm:grid-cols-3 gap-4 mt-4">${PH.map((p,i)=>`<div class="rounded-xl p-3 bg-${p.c}-50 dark:bg-${p.c}-950/30 border border-${p.c}-200 dark:border-${p.c}-900"><div class="text-sm font-semibold">${i+1}. ${p.n}</div><div class="text-xs text-slate-500">${p.d}</div>${resList(t,i)}</div>`).join('')}</div></div></details>`});
+ return h+(L.length?'':'<div class="text-slate-500 text-sm">No topics match.</div>');
+}
+
+function lib(){
+ const g=all().filter(t=>S.res.some(r=>r.t===t.id));
+ return shared()+`<div class="${card} mt-4"><div class="font-semibold mb-1">My files & links</div><p class="text-sm text-slate-500 mb-4">Every file and link you attached, grouped by topic. ${S.res.length} item(s).</p>`+(g.length?g.map(t=>`<div class="mb-4"><div class="text-sm font-medium">${t.no}. ${esc(t.n)}</div>${PH.map((p,i)=>{const L=S.res.filter(r=>r.t===t.id&&r.ph===i);return L.length?`<div class="ml-3 mt-1"><div class="text-xs text-${p.c}-600">${p.n}</div>${L.map(r=>`<div class="flex gap-2 text-sm"><button data-open-res="${r.id}" class="hover:underline truncate text-left">${r.k==='u'?'🔗':r.k==='h'?'📎':'💾'} ${esc(r.n)}</button><button data-del-res="${r.id}" class="ml-auto text-slate-400 hover:text-red-500">✕</button></div>`).join('')}</div>`:''}).join('')}</div>`).join(''):'<div class="text-sm text-slate-500">Nothing yet. Open a topic in the Roadmap and use ＋ File or ＋ Link under each phase.</div>')+'</div>';
+}
+
+function set(){
+ return`<div class="grid md:grid-cols-2 gap-4">
+ <div class="${card} md:col-span-2"><div class="font-semibold mb-2">Student profiles</div><p class="text-sm text-slate-500 mb-3">Each student has their own ticks, goal date and attachments. The shared library is the same for everyone. Switch students from the menu at the top.</p><div class="flex flex-wrap gap-2">${G.profiles.map(p=>`<span class="inline-flex items-center gap-1 rounded-full border border-slate-300 dark:border-slate-700 pl-3 pr-1 py-1 text-sm ${p.id===G.cur?'bg-emerald-50 dark:bg-emerald-950/40':''}">${esc(p.name)} <button data-ren="${p.id}" class="px-1">✎</button><button data-delp="${p.id}" class="px-1 text-red-500">✕</button></span>`).join('')}<button id="addp" class="${btn}">＋ New student</button></div></div>
+ <div class="${card}"><div class="font-semibold mb-2">Goal date <span class="text-xs font-normal text-slate-500">(this student)</span></div><p class="text-sm text-slate-500 mb-2">Set your exam or target date and the dashboard shows the weekly pace you need.</p><input id="goal" type="date" value="${S.goal}" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></div>
+ <div class="${card}"><div class="font-semibold mb-2">Add your own topic</div><input id="cn" placeholder="Topic name" class="w-full mb-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"><input id="cs" placeholder="Sub-topics, separated by commas" class="w-full mb-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"><button id="addc" class="${btn}">Add topic</button></div>
+ <div class="${card}"><div class="font-semibold mb-2">Topics on your roadmap</div><p class="text-sm text-slate-500 mb-2">Untick anything you do not need (for example, a different curriculum).</p><div class="max-h-64 overflow-auto text-sm space-y-1">${all().map(t=>`<label class="flex gap-2 items-center"><input type="checkbox" data-hid="${t.id}" ${S.hid.includes(t.id)?'':'checked'}> ${t.no}. ${esc(t.n)} ${t.s==='C'?'<button data-delc="'+t.id+'" class="ml-auto text-red-500 text-xs">delete</button>':''}</label>`).join('')}</div></div>
+ <div class="${card} space-y-3"><div class="font-semibold">Backup & appearance</div><p class="text-sm text-slate-500">Your ticks and links save in this browser. Export a backup to move devices. Linked files are not inside the backup; re-attach them on the new device.</p><div class="flex flex-wrap gap-2"><button id="exp" class="${btn}">Export backup</button><button id="imp" class="${btn}">Import backup</button><button id="theme" class="${btn}">Toggle dark / light</button><button id="reset" class="${btn} !text-red-600">Reset this student</button></div>
+ <div class="text-xs text-slate-500 border-t border-slate-200 dark:border-slate-800 pt-3"><b>How files are stored:</b> on desktop Chrome or Edge, ＋ File saves only a pointer to the file on your computer (📎), so no extra storage is used and the file stays where it is. On phones and other browsers, a copy is kept privately inside this browser (💾). ＋ Link keeps a web address (🔗), such as Google Drive or YouTube.</div></div></div>`;
+}
+
+function render(){
+ document.getElementById('prof').innerHTML=G.profiles.map(p=>`<option value="${p.id}" ${p.id===G.cur?'selected':''}>👤 ${esc(p.name)}</option>`).join('');
+ document.getElementById('bnav').innerHTML=views.map(([k,l,i])=>`<button data-go="${k}" class="py-2.5 text-xs ${view===k?'text-emerald-600 font-semibold':'text-slate-500'}"><div class="text-lg leading-none">${i}</div>${l}</button>`).join('');
+ document.getElementById('nav').innerHTML=views.map(([k,l])=>`<button data-go="${k}" class="px-3 py-1.5 rounded-lg ${view===k?'bg-emerald-600 text-white':'hover:bg-slate-100 dark:hover:bg-slate-800'}">${l}</button>`).join('');
+ document.getElementById('app').innerHTML=({dash,road,lib,set}[view]||dash)();
+}
+const go=(v,o)=>{view=v;if(o)OPEN.add(o);location.hash=v;render();scrollTo(0,0)};
+
+// ---------- Files ----------
+async function addFile(tid,ph){const id=uid();
+ try{if(!window.showOpenFilePicker)throw 0;const[h]=await showOpenFilePicker();await fx('put',id,h);S.res.push({id,t:tid,ph,n:h.name,k:'h'});save();render();return}
+ catch(e){if(e&&e.name==='AbortError')return}
+ const i=document.createElement('input');i.type='file';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{await fx('put',id,f);S.res.push({id,t:tid,ph,n:f.name,k:'b'});save();render()}catch(e){toast('Could not store this file')}};i.click()}
+function addUrl(tid,ph){const u=prompt('Paste the link (https://…)');if(!u)return;let n=prompt('Name for this link?','')||u;try{new URL(u)}catch(e){return toast('That does not look like a valid link')}S.res.push({id:uid(),t:tid,ph,n,k:'u',u});save();render()}
+async function openRes(id){const r=S.res.find(x=>x.id===id);if(!r)return;if(r.k==='u')return window.open(r.u,'_blank','noopener');
+ try{let v=await fx('get',id);if(!v)return toast('File not found; re-attach it');if(r.k==='h'){if(await v.queryPermission({mode:'read'})!=='granted'&&await v.requestPermission({mode:'read'})!=='granted')return toast('Permission needed to open the file');v=await v.getFile()}
+ const a=document.createElement('a');a.href=URL.createObjectURL(v);a.target='_blank';a.rel='noopener';a.click()}catch(e){toast('Could not open the file; it may have been moved')}}
+
+// ---------- Events ----------
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.go)return go(D.go,D.open);
+ if(D.strand){strand=D.strand;return render()}
+ if(D.addFile){const[t,p]=D.addFile.split('|');return addFile(t,+p)}
+ if(D.addUrl){const[t,p]=D.addUrl.split('|');return addUrl(t,+p)}
+ if(D.openRes)return openRes(D.openRes);
+ if(D.delRes){if(confirm('Remove this item from your roadmap?')){await fx('del',D.delRes).catch(()=>0);S.res=S.res.filter(r=>r.id!==D.delRes);save();render()}return}
+ if(D.delc){S.custom=S.custom.filter(c=>c.id!==D.delc);save();return render()}
+ if(D.ren){const p=G.profiles.find(x=>x.id===D.ren),n=prompt('Student name',p.name);if(n&&n.trim()){p.name=n.trim();save();render()}return}
+ if(D.delp){if(G.profiles.length<2)return toast('Keep at least one profile');if(confirm('Delete this student and all their progress?')){G.profiles=G.profiles.filter(x=>x.id!==D.delp);if(G.cur===D.delp)pick(G.profiles[0].id);save();render()}return}
+ if(b.id==='addp'){const n=prompt('Student name');if(n&&n.trim()){const id='p'+uid();G.profiles.push({id,name:n.trim(),s:blank()});pick(id);save();render()}return}
+ if(b.id==='addc'){const n=document.getElementById('cn').value.trim(),s=document.getElementById('cs').value.split(',').map(x=>x.trim()).filter(Boolean);if(!n||!s.length)return toast('Add a name and at least one sub-topic');S.custom.push({id:'c'+uid(),n,subs:s});save();return render()}
+ if(b.id==='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(G)],{type:'application/json'}));a.download='roadmap-backup.json';a.click()}
+ if(b.id==='imp'){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());if(!o.profiles)throw 0;G=o;pick(G.cur);save();render();toast('Backup restored')}catch(x){toast('Invalid backup file')}};i.click()}
+ if(b.id==='theme'){const d=document.documentElement.classList.toggle('dark');G.theme=d?'dark':'light';save()}
+ if(b.id==='reset'&&confirm('Erase this student\'s progress, links and settings?')){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,blank());save();render()}
+});
+document.addEventListener('change',e=>{const t=e.target,D=t.dataset;
+ if(D.chk){const on=t.checked,k=today();on?S.d[D.chk]=1:delete S.d[D.chk];S.log[k]=Math.max(0,(S.log[k]||0)+(on?1:-1));save();const sc=scrollY;render();scrollTo(0,sc)}
+ if(D.hid!==undefined){t.checked?S.hid=S.hid.filter(x=>x!==D.hid):S.hid.push(D.hid);save()}
+ if(t.id==='goal'){S.goal=t.value;save()}
+ if(t.id==='prof'){pick(t.value);save();render()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.id)d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id)},true);
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.toLowerCase();const p=e.target.selectionStart;render();const i=document.getElementById('q');i.focus();i.setSelectionRange(p,p)}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();go('road');setTimeout(()=>document.getElementById('q').focus(),0)}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(views.some(v=>v[0]===h)&&h!==view){view=h;render()}});
+if(G.theme?G.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark');
+if(!views.some(v=>v[0]===view))view='dash';
+render();
+fetch('library.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(Array.isArray(j.items)){LIB=j.items;render()}}).catch(()=>{});
+</script></body></html>

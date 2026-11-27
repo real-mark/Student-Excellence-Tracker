@@ -1,0 +1,314 @@
+{
+ "version": 1,
+ "note": "t = topic id (t1..t27), ph = 0 Foundations / 1 Practice / 2 Mastery. pages and url are optional.",
+ "items": [
+  {
+   "t": "t1",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t1",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t2",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t2",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t3",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t3",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t4",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t4",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t5",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t5",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t6",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t7",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t8",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t9",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t10",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t10",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t11",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t11",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t12",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t13",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t13",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t14",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t15",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t16",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t17",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t17",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t18",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t18",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t19",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t19",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t20",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t21",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t21",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t22",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper II (Applied)",
+   "src": "Mungawu Peter",
+   "pages": ""
+  },
+  {
+   "t": "t23",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t23",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t24",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t24",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t25",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t25",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t26",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t26",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  },
+  {
+   "t": "t27",
+   "ph": 0,
+   "title": "Pure Mathematics 1 & 2",
+   "src": "Neill & Quadling (Cambridge)",
+   "pages": ""
+  },
+  {
+   "t": "t27",
+   "ph": 1,
+   "title": "Simplified A-Level Mathematics, Paper 1 (Pure)",
+   "src": "Mungawu Peter, 2026 ed.",
+   "pages": ""
+  }
+ ]
+}
